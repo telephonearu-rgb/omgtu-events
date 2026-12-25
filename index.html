@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Афиша ОмГТУ — студенческие мероприятия</title>
+<meta name="description" content="Студенческая афиша Омского политеха. Концерты, спорт, мастер-классы, поиск команды и контакты профкома. Неофициальный демонстрационный проект.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="42" height="42">ОмГТУ</a>
+<nav><a href="#events">Афиша</a><a href="#team">Объявления</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<button class="primary" data-idea><i data-icon="plus"></i>Предложить событие</button>
+<button id="menu" aria-label="Меню" aria-expanded="false"><i data-icon="menu"></i></button>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="Избранные события недели">
+<div id="slide" aria-live="polite"></div>
+<div class="dots"></div>
+<div class="arrows"><button aria-label="Предыдущее событие" id="prev"><i data-icon="left"></i></button><button aria-label="Следующее событие" id="next"><i data-icon="right"></i></button></div>
+</section>
+<section id="events">
+<div class="heading"><h1>Ближайшие события</h1><button id="calendar"><i data-icon="calendar"></i> <span>Календарь</span></button></div>
+<div class="filters" aria-label="Фильтры событий"></div>
+<div id="results" aria-live="polite"></div>
+<p class="note demo">Демонстрационная афиша. События, объявления и отзывы приведены для примера.</p>
+</section>
+<section id="team"><h2>Объявления</h2><div class="grid"></div></section>
+<section id="reviews"><h2>Отзывы</h2><div class="grid"></div></section>
+<section id="contacts">
+<div><h2>Есть идея?</h2><p>Предложи своё мероприятие или расскажи, чем хочешь помочь. В студенческом профкоме подскажут, как связаться с командой и профбюро факультета.</p><button class="primary" data-idea><i data-icon="plus"></i>Предложить событие</button></div>
+<div><h3>Профком студентов ОмГТУ</h3>
+<a href="https://omgtu.ru/general_information/contact/phonebook/">Председатель Артём Арчибасов ↗</a>
+<a href="tel:+73812653316">+7 (3812) 65-33-16</a>
+<a id="email"></a>
+<a href="https://id.omgtu.ru/students/profkom_studentov/">Омск, пр. Мира, 11, корпус 8, каб. 8-100 ↗</a></div>
+</section>
+</main>
+<footer class="wrap">Неофициальная студенческая афиша ОмГТУ<a href="#top">Наверх ↑</a></footer>
+<dialog aria-labelledby="modalTitle"><button class="close" aria-label="Закрыть"><i data-icon="close"></i></button><div id="content"></div></dialog>
+</body></html>
