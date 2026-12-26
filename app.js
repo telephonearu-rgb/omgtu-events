@@ -62,8 +62,13 @@ function reviewCard(name,role,title,text){
 const reviewGrid=$('#reviews .grid');
 reviews.forEach(entry=>reviewGrid.append(reviewCard(...entry)));
 const titles=new Set([...reviews.map(entry=>entry[2]),...events.map(e=>e.title)]);
-titles.forEach(title=>$('#eventNames').append(new Option(title,title)));
-const reviewForm=$('#reviewForm');
+const reviewForm=$('#reviewTemplate').content.querySelector('form');
+titles.forEach(title=>reviewForm.elements.eventTitle.add(new Option(title,title)));
+$('#openReview').onclick=()=>{
+ openBox('Оставить отзыв','');
+ $('#content').append(reviewForm);
+ reviewForm.elements.author.focus({preventScroll:true});
+};
 reviewForm.oninput=event=>event.target.setCustomValidity('');
 reviewForm.onsubmit=event=>{
  event.preventDefault();
@@ -77,6 +82,7 @@ reviewForm.onsubmit=event=>{
  const card=reviewCard(...fields.map(field=>field.value.trim()));
  reviewGrid.prepend(card);
  reviewForm.reset();
+ dialog.close();
  card.tabIndex=-1;
  card.focus({preventScroll:true});
  $('#reviews').scrollIntoView({block:'start'});

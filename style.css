@@ -79,13 +79,14 @@ article p,#contacts p{line-height:1.65;margin-bottom:12px}
 #reviews article{background:white;border:1px solid #e1e5ed}
 #reviews article>*{max-width:100%;overflow-wrap:anywhere}
 #reviews article p{white-space:pre-wrap}
-#reviewForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;padding:clamp(18px,3vw,32px);border-radius:20px;background:var(--gray)}
-#reviewForm :is(h3,label:last-of-type,.note,button){grid-column:1/-1;margin:0}
+#reviews .grid{margin-top:26px}
+#reviewForm{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#reviewForm .note,#content #reviewForm button{margin:0}
 #reviewForm label{font-size:15px;font-weight:700}
-#reviewForm :is(input,textarea){display:block;width:100%;font:500 16px/1.5 Manrope,Arial,sans-serif;color:inherit;margin-top:7px;border:1px solid #cdd4e1;border-radius:12px;padding:12px;resize:vertical}
-#reviewForm :is(input,textarea):focus{outline:2px solid var(--blue)}
-#reviewForm button{justify-self:start}
-@media(max-width:850px){#reviewForm{grid-template-columns:1fr}}
+#reviewForm :is(input,textarea,select){display:block;width:100%;font:500 16px/1.5 Manrope,Arial,sans-serif;color:inherit;background:white;margin-top:6px;border:1px solid #cdd4e1;border-radius:12px;padding:10px;resize:vertical}
+#reviewForm :is(input,textarea,select):focus{outline:2px solid var(--blue)}
+#reviewForm select{cursor:pointer}
+@media(max-width:480px){#openReview{font-size:13px;padding:11px 12px;gap:4px}}
 @media(prefers-reduced-motion:no-preference){#reviews article[tabindex]{animation:reveal .3s ease-out}}
 small{margin-top:-14px}
 #contacts{display:grid;grid-template-columns:1.2fr 1fr;padding:5%;gap:10%;background:#edf3ff}
