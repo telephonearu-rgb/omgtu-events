@@ -21,6 +21,7 @@ try{saved=new Set(JSON.parse(localStorage.getItem('omgtu-saved')))}catch{}
 const details=e=>`<div class="meta"><span>${icon('calendar')}${format(e.date)} · ${e.time}</span><span>${icon('pin')}${e.place}</span></div>`;
 function showSlide(n){
  if(!slides.length){$('.hero').hidden=true;return}
+ $('#slide').style.setProperty('--shift',n<current?'-24px':'24px');
  current=(n+slides.length)%slides.length;
  const e=slides[current];
  $('#slide').innerHTML=`<img alt="" class="poster ${e.id==='rock'?'rock':''}" src="assets/${e.id==='rock'?'hero':e.id}.webp">
@@ -32,9 +33,11 @@ function showSlide(n){
 $('#next').onclick=()=>showSlide(current+1);
 $('#prev').onclick=()=>showSlide(current-1);
 showSlide(0);
+$('.filters').innerHTML=['Все',...new Set(upcoming.map(e=>e.category))].map(c=>`<button data-cat="${c}">${c}</button>`).join('')+
+ `<button id="saved">${icon('save')}Избранное</button>`;
 function render(){
- $('.filters').innerHTML=['Все',...new Set(upcoming.map(e=>e.category))].map(c=>`<button data-cat="${c}" aria-pressed="${category===c}">${c}</button>`).join('')+
- `<button id="saved" aria-pressed="${onlySaved}">${icon('save')}Избранное</button>`;
+ document.querySelectorAll('[data-cat]').forEach(btn=>btn.setAttribute('aria-pressed',category===btn.dataset.cat));
+ $('#saved').setAttribute('aria-pressed',onlySaved);
  $('#calendar span').textContent=selected?format(selected)+' ×':'Календарь';
  $('#calendar').setAttribute('aria-pressed',!!selected);
  const list=upcoming.filter(e=>(category==='Все'||category===e.category)&&(!onlySaved||saved.has(e.id))&&(!selected||+selected===+e.date));
@@ -49,6 +52,41 @@ render();
 $('#team .grid').innerHTML=notices.map(([tag,title,text],i)=>`<article><b>${tag}</b><h3>${title}</h3><p>${text}</p><button data-notice="${i}">Откликнуться ${icon('up')}</button></article>`).join('');
 $('#reviews .grid').innerHTML=reviews.map(([name,role,title,text])=>`<article><b>${title}</b><p>«${text}»</p><strong>${name}</strong><small>${role}</small></article>`).join('');
 const dialog=$('dialog');
+// Комментарии существуют только в памяти открытой страницы.
+const comments=new Map();
+function addComments(container,key){
+ const entries=comments.get(key) || [];
+ comments.set(key,entries);
+ const panel=document.createElement('div');
+ panel.className='comments';
+ panel.innerHTML=`<h3>Комментарии</h3>
+ <p class="note">Видны только тебе и исчезнут после обновления страницы.</p>
+ <form><textarea aria-label="Комментарий" placeholder="Напиши комментарий…" rows="3" maxlength="1000" required></textarea>
+ <button class="primary" type="submit" disabled>Добавить комментарий</button></form>
+ <div class="messages" aria-live="polite"></div>`;
+ container.append(panel);
+ const field=panel.querySelector('textarea');
+ const submit=panel.querySelector('button');
+ const list=panel.querySelector('.messages');
+ function display(text){
+  const message=document.createElement('p');
+  message.textContent=text;
+  list.prepend(message);
+ }
+ entries.forEach(display);
+ field.oninput=()=>submit.disabled=!field.value.trim();
+ panel.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  const text=field.value.trim();
+  if(!text)return;
+  entries.push(text);
+  display(text);
+  field.value='';
+  submit.disabled=true;
+  list.firstElementChild.scrollIntoView({block:'nearest'});
+ };
+}
+addComments($('#reviews'),'general');
 function openBox(title,html){
  $('#content').innerHTML=`<h2 id="modalTitle">${title}</h2>${html}`;
  if(!dialog.open)dialog.showModal();
@@ -83,6 +121,7 @@ document.addEventListener('click',ev=>{
  if(d.detail){
  const e=events.find(e=>e.id===d.detail);
  openBox(e.title,`<img src="assets/${e.id}.webp" alt="">${details(e)}<p>${e.text}</p>`+contact('Участие — '+e.title,'Хочу принять участие в мероприятии «'+e.title+'». Подскажите, как связаться с организаторами?'));
+ addComments($('#content'),e.id);
  }
  if('idea' in d)openBox('Предложить событие','<p>Расскажи о своей идее студенческому профкому. Укажи дату, площадку и какая помощь нужна. В письме уже есть шаблон.</p>'+contact('Идея мероприятия в ОмГТУ','Название и идея: \nДата и место: \nДля кого: \nКакая помощь нужна: \nИмя, группа и контакты: '));
  if(d.notice){const [,title,text]=notices[d.notice];openBox(title,'<p>'+text+'</p>'+contact('Отклик — '+title,'Хочу откликнуться на объявление «'+title+'».\nМой опыт: \nИмя, группа и контакты: '))}
@@ -93,7 +132,8 @@ document.addEventListener('click',ev=>{
  if(d.save){
  if(saved.has(d.save))saved.delete(d.save);else saved.add(d.save);
  try{localStorage.setItem('omgtu-saved',JSON.stringify([...saved]))}catch{}
- render();
+ if(onlySaved)render();
+ else btn.setAttribute('aria-pressed',saved.has(d.save));
  }
 });
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'));
