@@ -50,7 +50,37 @@ function render(){
 }
 render();
 $('#team .grid').innerHTML=notices.map(([tag,title,text],i)=>`<article><b>${tag}</b><h3>${title}</h3><p>${text}</p><button data-notice="${i}">Откликнуться ${icon('up')}</button></article>`).join('');
-$('#reviews .grid').innerHTML=reviews.map(([name,role,title,text])=>`<article><b>${title}</b><p>«${text}»</p><strong>${name}</strong><small>${role}</small></article>`).join('');
+function reviewCard(name,role,title,text){
+ const card=document.createElement('article');
+ for(const [tag,value] of [['b',title],['p','«'+text+'»'],['strong',name],['small',role]]){
+  const element=document.createElement(tag);
+  element.textContent=value;
+  card.append(element);
+ }
+ return card;
+}
+const reviewGrid=$('#reviews .grid');
+reviews.forEach(entry=>reviewGrid.append(reviewCard(...entry)));
+const titles=new Set([...reviews.map(entry=>entry[2]),...events.map(e=>e.title)]);
+titles.forEach(title=>$('#eventNames').append(new Option(title,title)));
+const reviewForm=$('#reviewForm');
+reviewForm.oninput=event=>event.target.setCustomValidity('');
+reviewForm.onsubmit=event=>{
+ event.preventDefault();
+ const fields=['author','role','eventTitle','review'].map(key=>reviewForm.elements.namedItem(key));
+ const empty=fields.find(field=>!field.value.trim());
+ if(empty){
+  empty.setCustomValidity('Заполни поле текстом.');
+  empty.reportValidity();
+  return;
+ }
+ const card=reviewCard(...fields.map(field=>field.value.trim()));
+ reviewGrid.prepend(card);
+ reviewForm.reset();
+ card.tabIndex=-1;
+ card.focus({preventScroll:true});
+ $('#reviews').scrollIntoView({block:'start'});
+};
 const dialog=$('dialog');
 // Комментарии существуют только в памяти открытой страницы.
 const comments=new Map();
@@ -86,7 +116,6 @@ function addComments(container,key){
   list.firstElementChild.scrollIntoView({block:'nearest'});
  };
 }
-addComments($('#reviews'),'general');
 function openBox(title,html){
  $('#content').innerHTML=`<h2 id="modalTitle">${title}</h2>${html}`;
  if(!dialog.open)dialog.showModal();

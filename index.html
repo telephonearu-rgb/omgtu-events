@@ -30,7 +30,17 @@
 <p class="note demo">Демонстрационная афиша. События, объявления и отзывы приведены для примера.</p>
 </section>
 <section id="team"><h2>Объявления</h2><div class="grid"></div></section>
-<section id="reviews"><h2>Отзывы</h2><div class="grid"></div></section>
+<section id="reviews"><h2>Отзывы</h2><div class="grid" aria-live="polite"></div>
+<form id="reviewForm" autocomplete="off">
+ <h3>Оставить отзыв</h3>
+ <label>Имя<input name="author" placeholder="Анна" maxlength="60" required></label>
+ <label>Кто ты в университете?<input name="role" placeholder="Студентка, 2 курс" maxlength="80" required></label>
+ <label>Мероприятие<input name="eventTitle" list="eventNames" placeholder="Вечер настольных игр" maxlength="100" required></label>
+ <datalist id="eventNames"></datalist>
+ <label>Твой отзыв<textarea name="review" placeholder="Что запомнилось на мероприятии или во время подготовки?" rows="4" maxlength="1000" required></textarea></label>
+ <p class="note">Отзыв виден только тебе и исчезнет после обновления страницы.</p>
+ <button class="primary" type="submit">Добавить отзыв</button>
+</form></section>
 <section id="contacts">
 <div><h2>Есть идея?</h2><p>Предложи своё мероприятие или расскажи, чем хочешь помочь. В студенческом профкоме подскажут, как связаться с командой и профбюро факультета.</p><button class="primary" data-idea><i data-icon="plus"></i>Предложить событие</button></div>
 <div><h3>Профком студентов ОмГТУ</h3>
